@@ -51,7 +51,7 @@ def validate():
         if p.suffix.lower() in BINARY_SUFFIXES:
             continue
         text = p.read_text(encoding='utf-8')
-        assert '/Users/lingyu/' not in text and '/var/folders/' not in text, relative
+        assert not re.search(r'/Users/[^/\s]+/|/var/folders/', text), relative
         if p.suffix == '.md':
             for target in re.findall(r'\]\(([^)]+)\)', text):
                 if target.startswith(('https://', 'http://', '#')):

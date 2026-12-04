@@ -187,7 +187,7 @@
 </details>
 
 <details>
-<summary><strong>展开查看：验证状态、证据边界与历史桌面端</strong></summary>
+<summary><strong>展开查看：验证状态与证据边界</strong></summary>
 
 | 证据层级 | 当前状态与说明 |
 | --- | --- |
@@ -196,12 +196,6 @@
 | **目标设备待实测** | 真实浏览器、现有用户数据、客户端载入、有效路由、管理员防火墙、独立管理通道、重启／睡醒／换网与真实远端部署 |
 | **机制存在、效果待验** | 本地设置修改、隔离、指纹参数、加密归档或线路优化的机制，均需目标设备实测证据 |
 | **社区因果未证实** | 换 seed、清日志／本地 ID、语言／时区一致、住宅出口、邮箱、等待期或并发阈值与账号封禁概率之间**没有已证实的因果保证** |
-
-独立浏览器、身份保险库、加密跨机迁移、细粒度认证字段清理及特定 Reality／VLESS → 住宅 SOCKS5 部署链已有来源方法记录，但完整产品级执行能力仍有缺口。
-
-复核资料：[2026-11-11 来源差距表](https://github.com/LOM2729/claude-environment-check/blob/main/docs/research/claude-environment/source-gap-review-20261111.md) · [对应源码 CI](https://github.com/LOM2729/claude-environment-check/actions/runs/42955611088) · [完整方法分类](https://github.com/LOM2729/claude-environment-check/blob/main/docs/research/claude-environment/complete-environment-method.md)
-
-**历史桌面资料**：`desktop/` 目录与历史 Release 保存过往桌面端实现、构建说明与产物；当前日常使用以本页的两套 Skill 为主。
 
 </details>
 
@@ -222,7 +216,6 @@
 | 出口选型、线路优化与专项工具 | [路线与线路优化](.agents/skills/claude-mac-readiness/references/deployment-routes.md) · [专项执行能力](.agents/skills/claude-mac-readiness/references/execution-capabilities.md) |
 | 更新、恢复与交付报告 | [生命周期](.agents/skills/claude-mac-readiness/references/lifecycle-checks.md) · [恢复与验收](.agents/skills/claude-mac-readiness/references/recovery-and-acceptance.md) · [报告面板](.agents/skills/claude-mac-readiness/references/report-dashboard.md) |
 | Windows 专项参考 | [Windows Skill](.agents/skills/claude-windows-readiness/SKILL.md) · [原生系统与防火墙检查](.agents/skills/claude-windows-readiness/references/windows-checks.md) |
-| 来源对照与未验证方法 | [完整方法分类](https://github.com/LOM2729/claude-environment-check/blob/main/docs/research/claude-environment/complete-environment-method.md) · [来源覆盖](https://github.com/LOM2729/claude-environment-check/blob/main/docs/research/claude-environment/source-coverage.md) · [差距复核](https://github.com/LOM2729/claude-environment-check/blob/main/docs/research/claude-environment/source-gap-review-20261111.md) · [Guardian 参考](.agents/skills/claude-mac-readiness/references/guardian-integration.md) · [CCBaga 方法](https://github.com/LOM2729/claude-environment-check/blob/main/docs/research/claude-environment/ccbaga-methods.md) |
 
 ---
 

@@ -86,4 +86,4 @@ Thank you for your time and assistance.
 - **写入／清理异常先对账**：失败或中断后先核对原位置与隔离目录现状再决定恢复，保护后续手动编辑，不盲目覆盖。
 - **插件／MCP／hooks 排查**：检查来源与实际用途时，输出前先过滤掉 URL 参数、命令参数和 hooks 中的密钥，不只遮掩环境变量键名。
 
-> 完整来源对照与底层恢复细节见 [离线恢复方法](https://github.com/LOM2729/claude-environment-check/blob/main/docs/research/claude-environment/source-methods-guardian-runtime-recovery.md) 与 [教程核对](guided-workflow.md)。
+> 底层回滚与验收细节见 [恢复与验收](recovery-and-acceptance.md) 与 [教程核对](guided-workflow.md)。

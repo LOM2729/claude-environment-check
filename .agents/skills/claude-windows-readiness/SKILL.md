@@ -49,7 +49,6 @@ description: Guide Claude setup and use on Windows, including native and WSL con
 | **定向清理或其他局部任务** | [专题入口](references/workflow-methods.md) | 动手前先读完该专题的前提与恢复方式；不把局部任务扩成全套重配 |
 | **选本机／VM／VPS 路线** | [路线规划](references/deployment-routes.md) | 只比方案时停在文档层，不操作设备 |
 | **系统防护／远端／专项工具** | [可选执行工具](references/execution-capabilities.md) | 按当前平台支持与具体方案调用；普通任务不强制开访谈状态或防火墙 |
-| **查全部方法／来源对照／未验证项** | [研究索引](references/source-index.md) | 仅明确请求时读取，日常任务不读来源审计 |
 
 ## 实时社区检索（补充最新动态）
 

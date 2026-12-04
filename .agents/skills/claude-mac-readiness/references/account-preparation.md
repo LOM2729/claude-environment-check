@@ -54,4 +54,4 @@
 3. **不小心出现双订阅**：分别记录两笔订阅的渠道、当前权益与取消影响，给出针对性处理步骤，不盲目全取消。
 4. **取消续费或账号受限**：取消前核对原渠道、下次扣款时间与剩余权益期限；账号受限请转 [账号申诉材料](incident-and-cleanup.md#账号申诉材料)。
 
-> 如需查阅完整社区来源对照（Guardian / 教程版本差异），可按需阅读 [账号来源方法](https://github.com/LOM2729/claude-environment-check/blob/main/docs/research/claude-environment/source-methods-guardian-account-cleanup.md) 与 [教程核对](guided-workflow.md)。
+> 如需查阅教程主题与验证状态对照，可按需阅读 [教程核对](guided-workflow.md)。

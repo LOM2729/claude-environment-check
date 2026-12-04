@@ -1,2 +1,0 @@
-PyInstaller==6.22.3
-PyYAML==6.0.3

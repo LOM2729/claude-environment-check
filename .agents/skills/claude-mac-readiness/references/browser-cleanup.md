@@ -1,7 +1,5 @@
 # 浏览器：按站点和资料清理
 
-需要还原作者整套清理时，另读 [Guardian 浏览器/痕迹链](https://github.com/LOM2729/claude-environment-check/blob/main/docs/research/claude-environment/source-methods-guardian-account-cleanup.md)与 [CCBaga/清理来源方法](https://github.com/LOM2729/claude-environment-check/blob/main/docs/research/claude-environment/source-methods-ccbaga-cleanup.md)。单站点、整 Profile、扩展/Native Messaging、PWA 与共享身份分别列出；仅记录作者工具/路径，不自动在目标机逐个清理。
-
 用于明确的浏览器清理、网页登录循环、页面状态损坏；先按 [故障分流](incident-and-cleanup.md) 判断是否确实涉及本地状态。仅审查或优化 Skill 时，不读取真实浏览器数据、不打开诊断页面、不运行清理。2026-11-06 核对下列官方资料；菜单名称、数据分类和分区行为以目标版本为准。
 
 ## 先确定对象与最小动作

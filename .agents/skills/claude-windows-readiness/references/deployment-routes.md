@@ -73,4 +73,4 @@ proxies:
 | **方案 A（浏览器在 A，出口走 B）入门** | 在 A 前台跑 `ssh -N -D 127.0.0.1:1080 -p <PORT> <USER>@<B_IP>`（核对主机指纹，不关校验），浏览器配 SOCKS5 `127.0.0.1:1080` 并启用远程 DNS 解析，再实测出口 |
 | **方案 B（仅端口中转到 B）** | 可用 Realm 前台转发并在防火墙**仅放行本人公网 IP**（注意透明转发本身不加额外加密） |
 
-> 更多历史 VPS 评测与深度架构参考见 [VPS 报告与部署研究](https://github.com/LOM2729/claude-environment-check/blob/main/docs/research/claude-environment/source-methods-vps-reports.md) 与 [Guardian 网络参考](https://github.com/LOM2729/claude-environment-check/blob/main/docs/research/claude-environment/source-methods-guardian-network.md)。采购前请以商家当期官网条款与实测为准。
+> 提示：本页仅提供通用的路线与出口选型方法，不附外部第三方商家清单；如不想自己折腾选机或缺少稳定出口，也可以直接使用现成的纯净独享节点方案。采购任何外部资源前请以商家当期官网条款与实测为准。

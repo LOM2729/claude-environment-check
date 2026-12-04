@@ -1,183 +1,252 @@
 # Claude 私人向导 Skill
 
-把本仓库地址和一段提示词发给 Codex，让它成为你的 Claude 私人向导，从了解现状开始，按需要带你完成环境配置、订阅准备、开通／升级、排障、清理和账号申诉。
+把本仓库地址和一句提示词发给 Codex，让它成为你的 **Claude 私人向导**——从了解你的现状开始，按需带你完成 **环境配置、订阅开通／升级、故障排查、定向清理与账号申诉**。
 
-提供 macOS 与 Windows 两套 Skill。Codex 先复用已有信息，了解你的账号／订阅阶段、实际系统、目标和现有网络，再衔接当前需要的步骤。已有账号可以直接配置，需要开通或升级就按当前官方条件选择渠道，遇到账号或付款问题则进入对应处理流程。
+- **双平台支持**：提供 macOS 与 Windows（含原生与 WSL）两套 Skill，Codex 会按你的系统自动加载对应模块。
+- **职责清楚**：技术方案、参数准备、备份、脚本执行与核验由 Codex 负责；登录、验证码、同意条款和付款等敏感环节只由你本人在官方页面完成。
+- **按需不折腾**：完整配置按清晰五步走；排障、清缓存等局部需求直接进对应专题，不把整台电脑重配一遍。
 
-技术方案、参数、备份、随包工具调用和核验由 Codex 准备，你可以随时选择、跳过、暂停或更改目标。登录、身份核验、接受条款及付款由你本人在官方流程完成，已知事实与同项有效批准继续复用。
+[下载当前 main 源码](https://github.com/LOM2729/claude-environment-check/archive/refs/heads/main.zip) · [macOS Skill](.agents/skills/claude-mac-readiness/SKILL.md) · [Windows Skill](.agents/skills/claude-windows-readiness/SKILL.md) · [单入口向导](.agents/skills/claude-mac-readiness/references/workflow-methods.md#单入口向导) · [工具能力清单](.agents/skills/claude-mac-readiness/references/execution-capabilities.md) · [代配置／纯净节点](#交流与定制服务)
 
-完整配置按五步流程进行，局部任务直接进入相应专题。结果报告写清已完成、未完成原因和下一步，详细配置、备份及证据保存在本机私有目录。具体分支见 [单入口向导](.agents/skills/claude-mac-readiness/references/workflow-methods.md#单入口向导)。
+---
 
-[下载当前 main 源码](https://github.com/LOM2729/claude-environment-check/archive/refs/heads/main.zip) · [macOS Skill](.agents/skills/claude-mac-readiness/SKILL.md) · [Windows Skill](.agents/skills/claude-windows-readiness/SKILL.md) · [当前执行能力](.agents/skills/claude-mac-readiness/references/execution-capabilities.md)
+## 快速开始（30 秒上手）
 
-## 快速开始
+### 方式 1：直接发仓库链接（最简单）
 
-在目标电脑上打开 Codex，发送下面这段提示词，后面可以补一句自己的情况，例如“已有账号和节点，只需要配置”或“账号受限，想准备申诉材料”。
+在目标电脑上打开 Codex，复制发送下面这段提示词；末尾可以顺手补一句自己的情况（例如“已有账号和节点，只想配好环境”或“账号受限，想准备申诉材料”）：
 
 ```text
-请用 https://github.com/LOM2729/claude-environment-check 的 Skill 当我的 Claude 私人向导，按需配置、开通升级或准备账号申诉，按授权执行核验。
+请用 https://github.com/LOM2729/claude-environment-check 的 Skill 当我的 Claude 私人向导，按我的实际情况带我配置环境、开通或升级、排查故障或准备账号申诉。先给方案，确认后再执行并核验。
 ```
 
-也可以先下载并解压当前 main 源码，在 Codex 中打开该目录，保留隐藏的 `.agents` 文件夹，再发送同一段提示词。Codex 按实际系统读取对应的 `SKILL.md` 和本轮需要的专题。
+### 方式 2：下载源码包在本地打开
 
-已经安装对应 Skill 时，可以直接调用。
+1. [下载并解压当前 main 源码](https://github.com/LOM2729/claude-environment-check/archive/refs/heads/main.zip)（务必保留隐藏的 `.agents` 文件夹）。
+2. 如果你已有代理配置文件，可以放进 `客户配置/` 目录（不要把密码或完整订阅链接发到公开聊天）。
+3. 在 Codex 中打开解压后的目录，发送上面的提示词，或按你的习惯任选一份现成提示词：
+   - **快速模式（推荐，一次确认整套方案）**：复制 [自动配置启动提示词.txt](自动配置启动提示词.txt)
+   - **逐项确认模式（每改一项前单独问你）**：复制 [启动提示词.txt](启动提示词.txt)
 
-| 系统 | 调用示例 |
+### 方式 3：已安装本 Skill 时直接点名调用
+
+| 你的系统 | 直接这样发给 Codex |
 | --- | --- |
-| macOS | `$claude-mac-readiness 帮我检查现有配置，保留当前节点、系统语言和工作资料。` |
-| Windows | `$claude-windows-readiness 帮我检查现有配置，先核对 Windows 原生与 WSL 各自使用的入口。` |
+| **macOS** | `$claude-mac-readiness 帮我检查现有配置，保留当前节点、系统语言和工作资料。` |
+| **Windows** | `$claude-windows-readiness 帮我检查现有配置，先核对 Windows 原生与 WSL 各自使用的入口。` |
 
-当前流程与修正以 main 为准，Release 保存各标签发布时的快照。更新已有 Skill 时，先比较文件差异并备份，本地自行修改过的内容需要合并保留。随包更新工具可以固定 GitHub 提交、逐文件比较并生成报告，实际替换由本轮具体更新方案决定。
+> **版本与更新说明**：最新流程与修正以 `main` 分支为准，Release 保存历史标签快照。更新已有 Skill 时，Codex 会先固定提交、逐文件比对差异并做备份，本地自行修改过的内容会保留合并，不会直接覆盖。
 
-## 可以让它做什么
+---
 
-| 任务 | 可以直接这样说 |
+## 你可以让它做什么
+
+不用记命令，直接用大白话说出你的目标就行。Codex 会复用已知信息，只追问影响下一步的缺口：
+
+### 1. 环境配置与维护
+
+| 常见场景 | 可以直接这样说 |
 | --- | --- |
-| 首次或完整配置 | 我用 Mac／Windows，已经有代理和指定节点。帮我准备完整方案，保留系统语言、局域网和会议功能。 |
-| 已有账号，准备订阅 | 我已有账号和节点，先核对需要的环境准备，再带我比较当前可用渠道、开通并核对权益。 |
-| 升级或续费 | 我已有订阅，请按原购买渠道核对升级、续费、当前费用和生效规则。 |
-| 账号申诉 | 根据我实际收到的通知和已做的排查，帮我整理申诉材料。 |
-| 现有连接故障 | Claude Code／Desktop／网页在某一步报错。先定位实际入口和原因，再准备最小修复方案。 |
-| 只清缓存 | 只处理 Claude 的可再生缓存，保留登录、MCP、历史、配置和项目资料。 |
-| 清网页登录数据 | 只清我平时使用的 Chrome／Edge 资料中，指定站点的登录数据，先说明会退出哪些登录。 |
-| 中断后继续 | 复用上次的私有进度、计划和回执，先核对当前状态，再继续未完成项。 |
-| 更新后复查 | 刚更新了客户端／代理，帮我核对受影响的配置、规则和实际功能。 |
-| 比较本机、VM 与 VPS | 按我的用途、预算和维护能力比较路线，先给建议和所需条件。 |
-| 阅读来源和未验证方法 | 对照 Guardian／CCBaga 的固定版本，列出已实现、方法已收录和仍待验证的部分。 |
+| **首次／完整配置** | 我用 Mac／Windows，已有代理和指定节点。帮我出完整方案，保留系统语言、局域网和会议软件。 |
+| **更新后复查** | 刚更新了客户端或代理软件，帮我核对受影响的配置、规则和实际功能。 |
+| **中断后继续** | 复用上次本机保存的进度、计划和回执，核对现状后接着做未完成项。 |
 
-已有信息直接复用，只追问影响下一步的缺口。普通任务按实际客户端和目标设备处理，正式报告、完整来源研究、系统防护和故障演练按需展开。
+### 2. 账号、订阅与申诉
 
-## 完整配置的五步流程
+| 常见场景 | 可以直接这样说 |
+| --- | --- |
+| **已有账号，准备订阅** | 我已有账号和节点，先核对环境准备，再带我比较当前可用渠道、开通并核对权益。 |
+| **升级或续费** | 我已有订阅，请按原购买渠道核对升级、续费、当前费用和生效规则。 |
+| **账号申诉** | 根据我收到的官方通知和已做排查，帮我整理申诉材料。 |
 
-1. **准备方案**。确认目标系统、实际客户端、活动配置、指定节点、接口与必保业务。核对隐含请求、直连例外和 UDP 依赖，准备最终候选、具体差异、原值、备份与恢复材料。
-2. **集中确认**。展示本轮会改什么、保留什么、影响哪些业务、如何恢复，以及需要访问哪些检测目标。复用已有的有效授权，新增范围另行说明。
-3. **应用并读回**。按目标软件支持的入口应用已批准项，核对活动配置、规则、节点、系统代理／TUN、DNS 与精确接口的 IPv6 状态。写入结果不明时先检查现状。
-4. **验证实际功能**。先完成获准的非 AI 网络核验，再启动、安装、登录或测试实际需要的客户端。网页、Desktop、CLI、后台和远端分别记录结果。
-5. **简短交付**。给出已完成项、未完成原因和下一步。备份、差异、回执和恢复说明留在本机，中断后依材料继续。
+### 3. 排障与安全清理
 
-需要重启代理、核心、服务或机器，或操作可能中断当前 Codex／远控时，先准备准确动作和离线恢复说明，由使用者在合适时机完成，再读回与复核。
+| 常见场景 | 可以直接这样说 |
+| --- | --- |
+| **连接或登录报错** | Claude Code／Desktop／网页在某一步报错，先定位真实入口和原因，再给最小修复方案。 |
+| **只清缓存（不动登录）** | 只清理 Claude 的可再生缓存，保留登录状态、MCP、聊天历史、配置和项目资料。 |
+| **定向清浏览器登录** | 只清我常用 Chrome／Edge 资料中指定站点的登录数据，动手前先告诉我哪些登录会被退出。 |
+
+### 4. 方案对比与资料查阅
+
+| 常见场景 | 可以直接这样说 |
+| --- | --- |
+| **选本机、VM 还是 VPS** | 按我的用途、预算和维护能力对比这几种路线，先给建议和所需条件，暂不动设备。 |
+| **看来源方法与未验证项** | 对照 Guardian／CCBaga 的固定版本，列出已实现、方法已收录和仍待验证的部分。 |
+
+---
+
+## 完整配置怎么走（五步流程）
+
+如果是首次或完整环境配置，Codex 固定按下面五步推进，每一步边界清晰：
+
+1. **摸底与出方案** — 识别你的系统、代理客户端、活动配置、指定节点和必保业务，排查隐含联网与冲突，准备好候选配置、差异对比、原值备份与恢复方案。
+2. **一次集中确认** — 用人话列清“改什么、留什么、影响什么、怎么恢复、要测哪些目标”。已同意的同项不反复追问，有新增范围另行说明。
+3. **应用并逐层读回** — 按客户端支持的入口写入已批准的配置，再读回活动配置、规则、节点、系统代理／TUN、DNS 与精确接口的 IPv6 实际状态。
+4. **先测网，再验功能** — 先通过获准的非 AI 网络核验门槛，再启动、安装、登录或测试你实际要用的客户端（网页、Desktop、CLI、后台、远端分别记录）。
+5. **简短交付** — 只给你看“已完成、未完成原因、下一步”；完整配置、备份、差异和证据全部留在本机私有目录。
+
+> **涉及重启或可能断连时**：如果某一步需要重启代理、核心、服务或电脑，或可能中断当前 Codex／远控连接，Codex 会先保存进度和离线恢复说明，交由你在合适时机手动完成，恢复后再回来读回复核。
 
 详细顺序见 [五步流程](.agents/skills/claude-mac-readiness/references/five-step-setup.md)，局部任务见 [专题入口](.agents/skills/claude-mac-readiness/references/workflow-methods.md)。
 
-## 当前默认方案
+### 分级授权：你不需要每一步都盯着
 
-以下是本项目完整配置的默认选择。具体任务中的明确保留项和业务依赖会进入本轮方案，局部任务只处理相关范围。
+为了既安全又不反复打断你，操作按风险分成三档：
 
-| 项目 | 默认处理 |
+| 档位 | 你需要做什么 | 包含哪些动作 |
+| --- | --- | --- |
+| 🟢 **A 档（自行做完）** | 不用盯，Codex 自己一口气做完再汇报 | 只读检查现状、读取配置（不看密钥）、查资料／社区讨论、出方案卡、离线预检 |
+| 🟡 **B 档（方案批一次）** | 看完一页方案卡点一次头，Codex 连续执行并核验 | 写入可回滚的代理候选、常规规则增补、只读复核、调整本机适配参数 |
+| 🔴 **C 档（必须当场确认）** | Codex 暂停等待，你确认或亲自操作后才继续 | 可能断网／重启代理或电脑、启用系统防火墙、修改时区、清理登录态或持久数据、注册／登录／付款／KYC |
+
+---
+
+## 默认会怎么配（防踩坑默认值）
+
+完整配置默认采用以下稳妥策略；如果你有明确保留项或特殊业务，会优先纳入本轮方案：
+
+| 配置项 | 默认做法 |
 | --- | --- |
-| 系统语言 | 保留系统语言、输入法和键盘 |
-| 节点与分组 | 使用指定稳定节点，`AI-ONLY-Claude` 与 `AI-ONLY` 绑定同一节点，AI 失败时保持拒绝回落直连的规则 |
-| 网络策略 | `domestic-v4`，AI 保护优先，保留已批准的国内、视频、LAN 和其他业务例外 |
-| IPv6 | 完整配置默认关闭选定联网接口及相关代理层 IPv6，将准确接口、影响与恢复列入方案，现场逐层读回 |
-| UDP 与视频 | AI 目标 UDP 拒绝，选定国内视频例外直连，其余 UDP 拒绝，按实际业务复核 |
-| DNS | 分别核对系统、代理核心、浏览器和节点引导，记录各层实际采用的路径 |
-| 时区 | 完整配置提出指定稳定出口对应的具体时区，记录原值和自动选项，按批准方案处理 |
-| 浏览器语言 | 有明确目标时列入方案，其余沿用已有设置 |
-| 清理范围 | 默认仅选择已确认可再生的缓存，登录、历史、配置及持久数据分别选择 |
-| 验收范围 | 默认验证本轮实际使用入口的正常功能，更新、重启、睡醒、换网和故障事件按需要纳入 |
+| **系统语言** | 保持不变（不改动系统语言、输入法和键盘） |
+| **节点与分组** | 沿用你的指定稳定节点；`AI-ONLY-Claude` 与 `AI-ONLY` 绑定同一节点，AI 线路失败时拒绝回落直连 |
+| **分流策略** | `domestic-v4`：AI 保护优先，国内网站、常用国内视频、局域网及已批准业务正常直连 |
+| **IPv6** | 完整配置默认关闭选定联网接口及相关代理层的 IPv6，方案中写明具体接口、影响与恢复方式，并逐层读回 |
+| **UDP 与视频** | AI 目标拒绝 UDP，选定国内视频例外直连，其余 UDP 拒绝（会按你的会议／业务需求复核） |
+| **DNS** | 分别核对系统、代理核心、浏览器和节点引导四层，记录各层实际路径 |
+| **时区与浏览器语言** | 完整配置按稳定出口提出对应时区（记录原值与自动选项，批准后再改）；浏览器语言无明确目标则保持不变 |
+| **清理默认范围** | 仅选已确认可再生的缓存；登录态、聊天历史、配置和持久数据全部单独确认 |
+| **验收范围** | 默认验证你本轮实际使用的入口；更新、重启、睡醒、换网和故障演练按需展开 |
 
-网络候选支持 Mihomo YAML／JSON 与 macOS 小火箭原生 `.conf`。完整国内分流、视频和 IPv6 规则的细节见 [统一出口](.agents/skills/claude-mac-readiness/references/unified-ipv4.md)、[国内视频与 UDP](.agents/skills/claude-mac-readiness/references/domestic-video-udp.md)、[小火箭适配](.agents/skills/claude-mac-readiness/references/shadowrocket-domestic.md) 和 [时区策略](.agents/skills/claude-mac-readiness/references/timezone-policy.md)。
+网络配置候选支持 **Mihomo（YAML／JSON）** 与 **macOS 小火箭原生 `.conf`**。规则细节见 [统一出口](.agents/skills/claude-mac-readiness/references/unified-ipv4.md)、[国内视频与 UDP](.agents/skills/claude-mac-readiness/references/domestic-video-udp.md)、[小火箭适配](.agents/skills/claude-mac-readiness/references/shadowrocket-domestic.md) 和 [时区策略](.agents/skills/claude-mac-readiness/references/timezone-policy.md)。
 
-## 已有工具与平台范围
+---
 
-统一工具入口为对应 Skill 下的 `scripts/claude_setup.py`。Codex 按当前命令与平台支持准备参数，使用者通过自然语言说明需求。
+## 清理怎么控（避免误删重要数据）
 
-| 能力 | 当前实现与范围 |
+执行任何清理前，Codex 会先定位实际的配置根目录、浏览器资料或安装来源，逐类列清影响与恢复条件，**默认只勾可再生缓存**：
+
+| 清理类别 | 处理方式与保护边界 |
 | --- | --- |
-| 本机检查与报告 | macOS／Windows 的限定元数据采集、脱敏报告和离线 HTML 面板，缺失或失败字段保留未知 |
-| 网络候选与审计 | 配置结构、隐含请求、直连例外、UDP、AI 分组和教程扩展的检查与候选生成 |
-| 文件应用与恢复 | 精确文本计划、备份、写入、读回、冲突检查和限定恢复，保护候选之后的修改 |
-| 原生 Clash 规则 | macOS Clash Verge Rev 2.5.8、2.5.10 的专属 rules 扩展写入、检查和回滚，实际载入与路由另行核验 |
-| Claude 数据隔离 | macOS 限定根与 Windows 本机固定 NTFS 卷上的限定根，独立备份、隔离、部分失败对账和恢复 |
-| 浏览器 WebRTC | 在实际使用的浏览器 Profile 中打开临时本机页面，点击后采集指定 STUN 的 ICE 样本并生成脱敏报告 |
-| 访谈与续接 | 保存已有事实、当前缺口和冲突，利用私有进度、计划与回执继续任务 |
-| Skill 更新核对 | 固定本仓库 GitHub 提交，比较逐文件差异并保留本地独有内容的清单 |
+| **可再生缓存（默认）** | 仅清理工具支持范围内的 CLI 缓存与 Desktop 资源／代码／图形缓存 |
+| **Claude 登录态** | CLI 可独立隔离有效配置根中的 `.credentials.json`；Keychain、Desktop 加密状态和共享密钥按专项方案处理 |
+| **历史与日志** | 可按需选择工具支持的 `history`、`projects`、`todos`、`debug` 等对象，其余单独核对 |
+| **配置与扩展** | `settings`、Skills、plugins、hooks、agents 分别选择，不波及项目目录 |
+| **Chrome／Edge 站点数据** | 明确 Profile、站点／origin 和数据类型后，通过浏览器原生入口定向清理并核验 |
+| **Desktop 持久根／卸载重装** | 涉及多类持久数据或不同安装源（native／包管理器／Desktop），计划中明确范围与不可逆边界 |
+
+> **提示**：登录凭据可能与 MCP 或插件共享，动手前会先和你确认保留项。浏览器定向清理是否可由 Codex 直接完成取决于具体浏览器权限，受限步骤会交由你操作后继续核对。详细说明见 [客户端清理](.agents/skills/claude-mac-readiness/references/client-cleanup.md)、[浏览器清理](.agents/skills/claude-mac-readiness/references/browser-cleanup.md) 和 [事故分流](.agents/skills/claude-mac-readiness/references/incident-and-cleanup.md)。
+
+---
+
+## 运行条件与隐私安全
+
+- **运行环境**：在目标电脑上使用支持本 Skill 的 Codex；macOS、Windows 原生、WSL、VM 和远端会分别确认执行位置与权限。
+- **脚本依赖**：随包工具需要 **Python 3.9+**，YAML 解析需要 **`PyYAML==6.0.3`**。Codex 会优先复用已有环境，缺依赖时先给安装方案，不私自改系统 Python。
+- **首次联网**：在线 Codex 需要本机已有基础可用网络；如需外部检测，会先写明准确目标地址和传出内容。
+- **密码与付款**：登录、验证码、付款、钥匙串及系统管理员认证始终由你本人处理。
+- **数据不出本机**：完整配置、凭据、真实 IP、私人订阅链接、差异和证据只保存在本机私有目录；聊天与 GitHub 只放必要的脱敏摘要。
+
+---
+
+## 技术细节与进阶参考（按需展开）
+
+<details>
+<summary><strong>展开查看：随包工具能力与平台范围（<code>scripts/claude_setup.py</code>）</strong></summary>
+
+统一工具入口为对应 Skill 下的 `scripts/claude_setup.py`。Codex 会按平台和当前版本准备参数，你不需要自己手敲命令或填 JSON。
+
+| 能力模块 | 当前实现与适用范围 |
+| --- | --- |
+| 本机检查与报告 | macOS／Windows 限定元数据采集、脱敏报告和离线 HTML 面板，缺失或失败字段保留未知 |
+| 网络候选与审计 | 检查配置结构、隐含请求、直连例外、UDP、AI 分组与教程扩展，并生成候选配置 |
+| 文件应用与恢复 | 精确文本计划、备份、写入、读回、冲突检查和限定恢复，保护后续手动修改 |
+| 原生 Clash 规则 | macOS Clash Verge Rev 2.5.8、2.5.10 的专属 rules 扩展写入、检查与回滚（载入与路由另验） |
+| Claude 数据隔离 | macOS 限定根与 Windows 本机固定 NTFS 卷上的限定根，独立备份、隔离、对账与恢复 |
+| 浏览器 WebRTC | 在实际使用的浏览器 Profile 中打开本机临时页，点击后采集指定 STUN 的 ICE 样本并脱敏 |
+| 访谈与续接 | 保存已知事实、缺口与冲突，利用私有进度、计划和回执无缝续接任务 |
+| Skill 更新核对 | 固定本仓库 GitHub 提交，逐文件比对差异并生成保留本地修改的清单 |
 | 系统出站防护 | macOS PF、Windows 原生防火墙、Linux nft 的专项计划、状态检查、限时恢复与可选持久化 |
-| Linux 远端模块 | Debian／Ubuntu systemd 目标的受限 core／TUN、SSH、反向隧道、核心自愈和入站防护，提供目标机执行包 |
-| 事件复查 | 当前使用、客户端／代理更新、重启、系统重启、睡醒、换网和故障恢复的证据模板与审阅 |
+| Linux 远端模块 | Debian／Ubuntu systemd 目标的 core／TUN、SSH、反向隧道、自愈与入站防护，生成目标机执行包 |
+| 事件复查 | 当前使用、更新、重启、睡醒、换网和故障恢复的证据模板与审阅 |
 
-Windows 数据隔离要求原目录与备份位于同一固定 NTFS 卷，当前覆盖用户资料内的有效 Claude Code 配置根和受支持的 Roaming AppData Claude Desktop 根。MSIX 私有存储、资料外重定向、重解析点、硬链接、备用数据流和不支持的权限布局需要另行处理。
+**平台与功能限制说明**：
+- **Windows 数据隔离**：要求原目录与备份在同一固定 NTFS 卷，覆盖用户资料内有效 Claude Code 配置根及受支持的 Roaming AppData Claude Desktop 根。MSIX 私有存储、资料外重定向、重解析点、硬链接、备用数据流及非常规权限布局需单独处理。
+- **其他代理客户端**：Windows Clash、小火箭等按实际版本采用支持的原生设置或导入入口；文件候选、写入、载入、进程采用与实际功能分别核验。
+- **系统防火墙防护**：支持 `unified-v4`、明确静态例外及 Linux 入站管理；默认 `domestic-v4` 的动态国内／视频规则尚未自动编译到系统防火墙，需要另行制定兼容方案。macOS／Linux 独立恢复需已核实的可用 Python，Windows 恢复依赖系统 PowerShell。
 
-Windows Clash、小火箭及其他产品的配置应用，由 Codex 按实际版本采用支持的原生设置或导入入口。文件候选、文本写入、客户端载入、进程采用和实际功能各有独立核验结果。
+完整命令、输入与边界见 [执行能力](.agents/skills/claude-mac-readiness/references/execution-capabilities.md) 与 [工具说明](.agents/skills/claude-mac-readiness/references/automation.md)。
 
-系统防护当前可准备 `unified-v4`、明确的静态例外及 Linux 入站管理方案。默认 `domestic-v4` 的动态国内／视频规则尚未自动编译到系统防火墙，需要另行明确兼容方案。真实提权、既有规则、控制通道、持久状态与故障恢复按目标设备验收。
+</details>
 
-完整命令、输入和限制见 [执行能力](.agents/skills/claude-mac-readiness/references/execution-capabilities.md) 与 [工具说明](.agents/skills/claude-mac-readiness/references/automation.md)。
+<details>
+<summary><strong>展开查看：中断续接、写入异常与恢复机制</strong></summary>
 
-## 分项清理怎么做
+- **普通续接**：读取上次私有进度、事实、原计划和回执，核对现状变化后继续未完成项。
+- **隔离部分失败**：先用 `cleanup-reconcile` 核对原位置、隔离材料与冲突，再根据新观察决定恢复。
+- **文本写入结果不明**：按完整回执或 intent 的类型与摘要调用对应检查器，保留后续编辑与原始恢复材料。
+- **原生规则与 Windows 文本恢复**：受支持适配器记录用 `native-client-check`，Windows 精确文本操作用 `recovery-check`，依据结果准备后续动作。
+- **系统设置恢复**：保存 DNS、IPv6、时区及自动选项的原值，通过同一原生层恢复并读回。
+- **系统防护恢复**：执行前先备好独立恢复入口与限时保险丝，核对运行规则与开机状态；旧恢复脚本按原摘要检查，新计划绑定当前工具版本。
 
-Codex 先定位实际配置根、浏览器资料或安装来源，列清每类对象的本轮选择、影响和恢复条件，再处理获准项。
+详见 [进度与继续](.agents/skills/claude-mac-readiness/references/workflow-progress.md)、[回执与恢复](.agents/skills/claude-mac-readiness/references/recovery-and-acceptance.md)、[更新和生命周期](.agents/skills/claude-mac-readiness/references/lifecycle-checks.md)。
 
-| 类别 | 当前处理方式 |
+</details>
+
+<details>
+<summary><strong>展开查看：验证状态、证据边界与历史桌面端</strong></summary>
+
+| 证据层级 | 当前状态与说明 |
 | --- | --- |
-| 可再生缓存 | 随包工具支持限定的 CLI 缓存与 Desktop 资源、代码及图形缓存，默认只选这一类 |
-| Claude 登录态 | CLI 可整体隔离有效配置根中的 `.credentials.json`，Keychain、Desktop 加密状态和其他共享秘密按专项方案处理 |
-| 历史与日志 | 可显式选择工具支持的 history、projects、todos、debug 等对象，其他任务材料按实际对象核对 |
-| 配置与扩展 | 对工具支持的 settings、Skills、plugins、hooks、agents 等分别选择，项目配置和其他根独立判断 |
-| Chrome／Edge 站点数据 | 确定实际 Profile、站点／origin、分区和数据类型，由 Codex 通过当前可用的浏览器原生入口完成并核验 |
-| Desktop 持久根 | 整根隔离涉及多类持久数据，计划中须写明全部影响与恢复边界 |
-| 卸载或重装 | 根据 native、包管理器、Desktop 或集成入口的实际来源处理，程序、用户数据和云端对象分别确定范围 |
+| **源码与方法可查** | 所有命令、平台范围、输入、失败与恢复分支均可从源码与专题文档直接核对 |
+| **自动化验证已有** | macOS／Windows／Linux CI、文件事务与合成网络回归、Windows NTFS 临时目录测试及 PowerShell 策略／恢复夹具测试 |
+| **目标设备待实测** | 真实浏览器、现有用户数据、客户端载入、有效路由、管理员防火墙、独立管理通道、重启／睡醒／换网与真实远端部署 |
+| **机制存在、效果待验** | 本地设置修改、隔离、指纹参数、加密归档或线路优化的机制，均需目标设备实测证据 |
+| **社区因果未证实** | 换 seed、清日志／本地 ID、语言／时区一致、住宅出口、邮箱、等待期或并发阈值与账号封禁概率之间**没有已证实的因果保证** |
 
-当前随包 CLI 的浏览器能力包含偏好检查和 WebRTC 检测，普通 Chrome／Edge 的定向删除通过原生界面处理。具体操作是否可由 Codex 直接完成，取决于目标浏览器、可用工具和权限，受限步骤会交给使用者并继续后续核对。
+独立浏览器、身份保险库、加密跨机迁移、细粒度认证字段清理及特定 Reality／VLESS → 住宅 SOCKS5 部署链已有来源方法记录，但完整产品级执行能力仍有缺口。
 
-登录数据可能与 MCP／插件共享，处理前需要确认保留范围。浏览器登录、OS 加密密钥、过期或被撤销的凭据，以及云端任务各有恢复条件。备份文件可读时，实际登录和工作资料仍需分别验证。
+复核资料：[2026-11-11 来源差距表](https://github.com/LOM2729/claude-environment-check/blob/main/docs/research/claude-environment/source-gap-review-20261111.md) · [对应源码 CI](https://github.com/LOM2729/claude-environment-check/actions/runs/42955611088) · [完整方法分类](https://github.com/LOM2729/claude-environment-check/blob/main/docs/research/claude-environment/complete-environment-method.md)
 
-详细对象与步骤见 [客户端清理](.agents/skills/claude-mac-readiness/references/client-cleanup.md)、[浏览器清理](.agents/skills/claude-mac-readiness/references/browser-cleanup.md) 和 [事故分流](.agents/skills/claude-mac-readiness/references/incident-and-cleanup.md)。
+**历史桌面资料**：`desktop/` 目录与历史 Release 保存过往桌面端实现、构建说明与产物；当前日常使用以本页的两套 Skill 为主。
 
-## 中断、写入不明与恢复
+</details>
 
-- **普通续接**。读取上次私有进度、事实、原计划和回执，核对配置及目标变化，再继续当前缺口。
-- **隔离部分失败**。先通过 `cleanup-reconcile` 检查原位置、隔离材料和冲突，再依据新的观察决定恢复。
-- **文本写入结果不明**。按完整回执或 intent 的实际类型和摘要调用对应检查器，保留后续修改及原始恢复材料。
-- **原生规则恢复**。由受支持适配器产生的记录使用 `native-client-check`，Windows 的精确文本操作使用 `recovery-check`，根据检查结果准备后续动作。
-- **系统设置恢复**。分别保存 DNS、IPv6、时区及自动选项的原值，通过相同原生层恢复并读回。
-- **系统防护恢复**。执行前准备独立恢复入口和限时保险丝，核对运行规则与开机状态。已部署的旧恢复脚本继续按保存的摘要检查，新计划绑定当前工具版本。
-
-私有索引记录计划、备份、回执、观察、创建时间和摘要，Codex 负责定位与核对。写入超时、材料冲突、缺权限或未取得实际结果时，交付中说明阶段、原因和下一步。
-
-[进度与继续](.agents/skills/claude-mac-readiness/references/workflow-progress.md) · [回执与恢复](.agents/skills/claude-mac-readiness/references/recovery-and-acceptance.md) · [更新和生命周期](.agents/skills/claude-mac-readiness/references/lifecycle-checks.md)
-
-## 运行条件与数据处理
-
-- 使用支持本项目 Skill 的 Codex，在实际目标电脑上操作。macOS、Windows 原生、WSL、VM 和远端分别确认执行位置与权限。
-- 随包 Python 工具需要 Python 3.9+，YAML 处理需要 `PyYAML==6.0.3`。优先复用已有运行时，缺少依赖时先准备具体安装方案。
-- macOS／Linux 的系统防护独立恢复另需已核实可运行且权限合适的 Python，Windows 恢复依赖系统 PowerShell 与相应原生组件。
-- 登录、验证码、付款、钥匙串及系统认证由使用者处理。可能中断当前连接的操作先准备私有离线恢复材料。
-- 使用外部检测时说明准确目的地和传出信息，将本轮范围纳入方案。网络前置条件按目标入口核验，首次在线使用需要已有可信连接。
-- 完整配置、凭据、真实 IP、私人链接、差异和证据留在本机私有目录，聊天和 GitHub 只使用必要的脱敏摘要。
-
-## 验证状态与待完成项
-
-| 状态 | 目前的证据与含义 |
-| --- | --- |
-| 源码与方法可查 | 当前命令、平台范围、输入、失败和恢复分支可从源码及专题核对 |
-| 自动化验证已有 | macOS／Windows／Linux CI，文件事务与合成网络回归，Windows NTFS 临时目录测试，以及 PowerShell 内存夹具覆盖的策略和恢复检查 |
-| 目标设备待验 | 实际浏览器、用户现有数据、客户端载入、有效路由、管理员防火墙、独立管理通道、重启／睡醒／换网和真实远端部署 |
-| 机制存在、效果待验 | 本地设置修改、隔离、指纹参数、加密归档或线路优化的机制，各自需要对应目标和功能证据 |
-| 社区因果未证 | 换 seed、清日志／本地 ID、语言／时区一致、住宅出口、邮箱、等待期或并发阈值与账号封禁概率之间的关系 |
-
-源码中的平台限制与实际执行能力持续保留。独立浏览器、身份保险库、加密跨机迁移、细粒度认证字段清理及特定 Reality／VLESS → 住宅 SOCKS5 部署链，已有来源方法记录，完整产品执行能力仍有缺口。
-
-当前复核可参考 [2026-11-11 来源差距表](https://github.com/LOM2729/claude-environment-check/blob/main/docs/research/claude-environment/source-gap-review-20261111.md)、[对应源码 CI](https://github.com/LOM2729/claude-environment-check/actions/runs/42955611088) 和 [完整方法分类](https://github.com/LOM2729/claude-environment-check/blob/main/docs/research/claude-environment/complete-environment-method.md)。每份证据按其提交、平台和观察范围使用，目标设备的验收状态按实际结果更新。
+---
 
 ## 按任务查详细资料
 
-| 主题 | 资料入口 |
+专题文档由 Codex 按当前任务自动按需读取，你也可以随时查阅：
+
+| 想了解的主题 | 对应资料 |
 | --- | --- |
-| 完整配置与日常任务 | [五步流程](.agents/skills/claude-mac-readiness/references/five-step-setup.md)、[专题路由](.agents/skills/claude-mac-readiness/references/workflow-methods.md) |
-| 代理、DNS、IPv6 与业务例外 | [配置导入](.agents/skills/claude-mac-readiness/references/proxy-import.md)、[统一出口](.agents/skills/claude-mac-readiness/references/unified-ipv4.md)、[业务与 UDP](.agents/skills/claude-mac-readiness/references/domestic-video-udp.md) |
-| 当前客户端与执行位置 | [服务路径](.agents/skills/claude-mac-readiness/references/service-routing-checks.md)、[本机／WSL／VM／远端](.agents/skills/claude-mac-readiness/references/execution-paths.md) |
+| 完整配置与日常路由 | [五步流程](.agents/skills/claude-mac-readiness/references/five-step-setup.md) · [专题路由](.agents/skills/claude-mac-readiness/references/workflow-methods.md) |
+| 代理、DNS、IPv6 与业务例外 | [配置导入](.agents/skills/claude-mac-readiness/references/proxy-import.md) · [统一出口](.agents/skills/claude-mac-readiness/references/unified-ipv4.md) · [业务与 UDP](.agents/skills/claude-mac-readiness/references/domestic-video-udp.md) |
+| 客户端入口与执行位置 | [服务路径](.agents/skills/claude-mac-readiness/references/service-routing-checks.md) · [本机／WSL／VM／远端](.agents/skills/claude-mac-readiness/references/execution-paths.md) |
 | 系统时区 | [时区目标、原值和恢复](.agents/skills/claude-mac-readiness/references/timezone-policy.md) |
-| 清理、登录与程序维护 | [客户端分项清理](.agents/skills/claude-mac-readiness/references/client-cleanup.md)、[浏览器清理](.agents/skills/claude-mac-readiness/references/browser-cleanup.md) |
-| 故障、订阅与账单 | [事故处理](.agents/skills/claude-mac-readiness/references/incident-and-cleanup.md)、[账号准备](.agents/skills/claude-mac-readiness/references/account-preparation.md)、[账单核对](.agents/skills/claude-mac-readiness/references/billing-checks.md) |
-| VM／VPS 与出口路线 | [部署路线](.agents/skills/claude-mac-readiness/references/deployment-routes.md)、[专项执行能力](.agents/skills/claude-mac-readiness/references/execution-capabilities.md) |
-| 更新、恢复与交付报告 | [生命周期](.agents/skills/claude-mac-readiness/references/lifecycle-checks.md)、[恢复与验收](.agents/skills/claude-mac-readiness/references/recovery-and-acceptance.md)、[报告面板](.agents/skills/claude-mac-readiness/references/report-dashboard.md) |
-| Windows 专项问题 | [Windows Skill](.agents/skills/claude-windows-readiness/SKILL.md)、[原生系统与防火墙检查](.agents/skills/claude-windows-readiness/references/windows-checks.md) |
-| 默认、可选、未验证和已纠正的方法 | [完整方法分类](https://github.com/LOM2729/claude-environment-check/blob/main/docs/research/claude-environment/complete-environment-method.md) |
-| Guardian／CCBaga 的阅读与对照 | [来源覆盖](https://github.com/LOM2729/claude-environment-check/blob/main/docs/research/claude-environment/source-coverage.md)、[差距复核](https://github.com/LOM2729/claude-environment-check/blob/main/docs/research/claude-environment/source-gap-review-20261111.md)、[Guardian 参考](.agents/skills/claude-mac-readiness/references/guardian-integration.md)、[CCBaga 方法](https://github.com/LOM2729/claude-environment-check/blob/main/docs/research/claude-environment/ccbaga-methods.md) |
+| 分项清理与程序维护 | [客户端清理](.agents/skills/claude-mac-readiness/references/client-cleanup.md) · [浏览器清理](.agents/skills/claude-mac-readiness/references/browser-cleanup.md) · [环境痕迹与非法工具清理](.agents/skills/claude-mac-readiness/references/trace-and-illegal-cleanup.md) |
+| 排障、订阅、手机端与账单 | [事故与申诉](.agents/skills/claude-mac-readiness/references/incident-and-cleanup.md) · [账号准备](.agents/skills/claude-mac-readiness/references/account-preparation.md) · [手机端检查](.agents/skills/claude-mac-readiness/references/mobile-guidance.md) · [账单核对](.agents/skills/claude-mac-readiness/references/billing-checks.md) |
+| 出口选型、线路优化与专项工具 | [路线与线路优化](.agents/skills/claude-mac-readiness/references/deployment-routes.md) · [专项执行能力](.agents/skills/claude-mac-readiness/references/execution-capabilities.md) |
+| 更新、恢复与交付报告 | [生命周期](.agents/skills/claude-mac-readiness/references/lifecycle-checks.md) · [恢复与验收](.agents/skills/claude-mac-readiness/references/recovery-and-acceptance.md) · [报告面板](.agents/skills/claude-mac-readiness/references/report-dashboard.md) |
+| Windows 专项参考 | [Windows Skill](.agents/skills/claude-windows-readiness/SKILL.md) · [原生系统与防火墙检查](.agents/skills/claude-windows-readiness/references/windows-checks.md) |
+| 来源对照与未验证方法 | [完整方法分类](https://github.com/LOM2729/claude-environment-check/blob/main/docs/research/claude-environment/complete-environment-method.md) · [来源覆盖](https://github.com/LOM2729/claude-environment-check/blob/main/docs/research/claude-environment/source-coverage.md) · [差距复核](https://github.com/LOM2729/claude-environment-check/blob/main/docs/research/claude-environment/source-gap-review-20261111.md) · [Guardian 参考](.agents/skills/claude-mac-readiness/references/guardian-integration.md) · [CCBaga 方法](https://github.com/LOM2729/claude-environment-check/blob/main/docs/research/claude-environment/ccbaga-methods.md) |
 
-专题资料按实际任务读取。Guardian、CCBaga 等来源的作者经验、源码实现、测试记录与本项目选用方式在对应资料中保留日期和范围。
+---
 
-## 历史桌面资料
+## 交流与定制服务
 
-`desktop/` 与历史 Release 保存过往桌面实现、构建说明和版本产物。当前日常使用采用上面的两套 Skill，旧桌面资料按对应标签和版本阅读。
+**如果不会配置，或者懒得自己折腾，可以直接联系我；需要稳定的纯净独享节点也可以找我。**
+
+| 服务 / 资源 | 说明 |
+| --- | --- |
+| **1 对 1 环境配置／排障** | 不会配环境、代理规则调不通或客户端报错，可直接联系协助处理 |
+| **纯净独享节点** | **200 元／月**（稳定纯净独享出口，直接适配本套 Claude 环境方案） |
+
+**扫码添加微信联系**（**请务必备注好来意**，例如“配置 Claude 环境”或“咨询独享节点”）：
+
+<p>
+  <img src="docs/assets/wechat-qr.jpg" alt="微信加好友二维码（请备注来意）" width="240" />
+</p>
+
+> 说明：本仓库 Skill 完全开源免费，按文档即可自助完成配置；以上服务仅为方便需要省心协助或纯净节点的朋友提供。
+

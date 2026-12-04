@@ -17,7 +17,7 @@ COMMON_REFS = ('guardian-integration.md', 'timezone-policy.md', 'deployment-rout
                'evidence-sources.md', 'execution-paths.md', 'guided-workflow.md',
                'locale-and-language.md', 'proxy-import.md', 'score-check.md', 'automation.md', 'automatic-configuration.md', 'ai-dedicated-routing.md', 'lifecycle-checks.md', 'recovery-and-acceptance.md', 'workflow-progress.md', 'report-dashboard.md', 'five-step-setup.md', 'unified-ipv4.md', 'domestic-video-udp.md', 'shadowrocket-domestic.md', 'service-routing-checks.md', 'tutorial-coverage.md', 'connection-reuse.md')
 COMMON_REFS += ('browser-cleanup.md', 'client-cleanup.md', 'workflow-methods.md', 'source-index.md', 'execution-capabilities.md', 'mobile-guidance.md', 'trace-and-illegal-cleanup.md')
-ROOT_FILES = ('START-HERE.md', '启动提示词.txt', '自动配置启动提示词.txt', 'AGENTS.md', 'README.md', 'requirements.txt',
+ROOT_FILES = ('START-HERE.md', '启动提示词.txt', '自动配置启动提示词.txt', 'AGENTS.md', 'README.md', 'LICENSE', 'requirements.txt',
               'VERSION', '客户配置/放置说明.txt', '交付记录/记录说明.txt', 'docs/assets/wechat-qr.jpg')
 BINARY_SUFFIXES = {'.jpg', '.jpeg', '.png', '.webp', '.ico', '.icns'}
 

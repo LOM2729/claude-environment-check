@@ -11,6 +11,7 @@
   <img alt="Shadowrocket" src="https://img.shields.io/badge/Shadowrocket-2563EB?style=flat-square" />
   <img alt="Domestic-v4" src="https://img.shields.io/badge/domestic--v4-16A34A?style=flat-square" />
   <img alt="Python 3.9+" src="https://img.shields.io/badge/Python-3.9%2B-3776AB?style=flat-square&logo=python&logoColor=white" />
+  <a href="LICENSE"><img alt="GPL-3.0" src="https://img.shields.io/badge/License-GPL--3.0-D97757?style=flat-square" /></a>
 </p>
 
 [快速开始](#快速开始30-秒上手) · [能做什么](#你可以让它做什么) · [五步流程](#完整配置怎么走五步流程) · [默认策略](#默认会怎么配防踩坑默认值) · [安全清理](#清理怎么控避免误删重要数据) · [代配置／纯净节点](#交流与定制服务)
@@ -245,3 +246,11 @@
     </td>
   </tr>
 </table>
+
+---
+
+## 开源协议与出处声明
+
+- 本项目由 **LOM2729** 开源维护，唯一官方仓库：`https://github.com/LOM2729/claude-environment-check`
+- 本仓库采用 **[GNU GPL-3.0](LICENSE)** 协议开源：**本 Skill 与源码完全免费开源，谨防付费搬运倒卖**。任何二次分发或修改版本必须保留原作者署名、原仓库链接，并继续以 GPL-3.0 协议开源。
+

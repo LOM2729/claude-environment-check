@@ -177,7 +177,8 @@ def render(*, title, checked_at, rows, generated_at=None, time_label='检查时�
     body += '<section aria-labelledby="current-heading"><div class="section-head"><h2 id="current-heading">' + _text(current_label) + '</h2><p class="count">' + _count(current) + '</p></div>' + _table(current, current_label) + '</section>'
     if followup:
         body += '<details class="followup"><summary>' + _text(followup_label) + ' · ' + _count(followup) + '</summary><p class="scope">这些项目不计入本次必需数量；未实测仍为未完成。</p>' + _table(followup, followup_label) + '</details>'
-    items = ['<li>页面生成时间：' + _time(generated_at) + '。生成页面不代表重新检查。</li>']
+    items = ['<li>页面生成时间：' + _time(generated_at) + '。生成页面不代表重新检查。</li>',
+             '<li>开源项目原仓库：github.com/LOM2729/claude-environment-check（免费开源，谨防倒卖）。</li>']
     items += ['<li>' + _text(note) + '</li>' for note in notes if note]
     for item in excluded:
         items.append('<li>不计入本次清单（已确认范围）：' + _text(item['title']) + '；' + _text(item['reason']) + '</li>')

@@ -13,13 +13,14 @@
 
 ---
 
-## 2. 网络环境 5 条防封铁律
+## 2. 网络环境 6 条防封铁律
 
-1. **用 Claude Code 必须开 TUN 模式（不要只开系统代理）**：Node.js 默认忽略系统 PAC 代理，只开系统代理很容易出现“网页走代理、终端实际裸连本地 IP”的致命分裂。
+1. **用 Claude Code 必须开 TUN 模式（不要只开系统代理）**：Node.js 默认忽略系统 PAC 代理，只开系统代理很容易出现“网页走代理、终端实际裸连本地 IP”的致命分裂。如果公司电脑没权限开 TUN，可在 `~/.claude/settings.json` 的 `"env"` 里显式配 `HTTP_PROXY` / `HTTPS_PROXY` + `NO_PROXY=127.0.0.1,localhost`（按需加 `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1`）。
 2. **终端与网页出口必须一致**：浏览器可访问 `https://ip.net.coffee/claude/` 看红黄项（重点查 WebRTC、IPv6、时区），终端用 `curl -s https://ipinfo.io/json` 和 `curl -6 -s --max-time 4 https://ifconfig.co/json` 核对 IPv4 一致且 IPv6 不直连。
 3. **长期固定同一地区纯净出口，严防回落直连**：不要今天美国、明天日本、后天新加坡频繁乱跳；规则里把 Claude 相关域名锁死到专用节点，节点异常宁可断开也不回落 `DIRECT`。
 4. **警惕电脑休眠唤醒瞬间漏流**：合盖休眠再唤醒的几秒钟里，部分代理软件尚未重新接管流量，网页或 CLI 后台重连可能直接漏出本地 IP；唤醒后先确认代理在线再开 Claude。
 5. **双层关闭 IPv6 + 对齐 DNS 与时区**：系统网卡和代理核心两边同时关闭 IPv6，检查系统 DNS 与浏览器安全 DNS（DoH）不走本地运营商直连，系统时区对齐常用节点所在地区。
+6. **清掉“隐形抢流量”开关与冲突软件**：Mac／iPhone 建议关闭 **iCloud 专用代理** 和 Wi-Fi **限制 IP 地址跟踪**（防把出口跳到苹果中转 IP 报 403）；同时排查**游戏加速器（UU／雷神）、公司 VPN（EasyConnect／AnyConnect／Tailscale）和杀软 HTTPS 扫描**是否抢虚拟网卡或插证书。
 
 ---
 
@@ -46,7 +47,7 @@
 
 ## 5. 浏览器隔离与换号前必清的隐蔽残留（很多人会漏）
 
-- **日常最省心防坑法：优先新建独立 Chrome 资料（Profile）专供 Claude**。在 Chrome 右上角头像点「添加」建一个干净空白资料（不同步主浏览器扩展和历史），既防插件/旧 Cookie 串号，又绝不会影响日常主浏览器。
+- **日常最省心防坑法：优先新建独立 Chrome 资料（Profile）专供 Claude**。在 Chrome 右上角头像点「添加」建一个干净空白资料（不同步主浏览器扩展和历史），顺手做 4 步防漏：**关 Chrome 自带安全 DNS、拒绝 `claude.ai` 定位权限、WebRTC 设 `disable_non_proxied_udp`、节点 UDP 不稳时在 `chrome://flags/#enable-quic` 关掉 QUIC**。
 - 如果旧号已被封、准备换新环境重新开始，只清浏览器普通缓存远远不够，必须同时检查：
 - **本地 CLI / 客户端痕迹**：`~/.claude`、`~/.claude.json`、`~/.config/claude-code`、Claude Desktop 缓存及系统钥匙串／凭据管理器中的旧登录项；
 - **浏览器深层站点数据**：除了 Cookie，别漏掉 **`IndexedDB`**、**`Service Worker`**，以及 **`stripe.com`（Stripe Link）** 的站点数据；
